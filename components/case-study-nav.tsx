@@ -8,6 +8,9 @@ import { projectSlug } from "@/lib/project-pages"
 import { visibleProjectColor } from "@/lib/project-colors"
 import { SelectionInk } from "@/components/landing/selection-ink"
 import landing from "@/components/landing/landing.module.css"
+import { SECRET } from "@/lib/secret"
+import { useSecret } from "@/lib/use-secret"
+import paged from "@/components/secret/study.module.css"
 import styles from "./case-study.module.css"
 
 // Smooth scrolling unless the reader asked for less motion.
@@ -26,6 +29,7 @@ interface SectionEntry {
 export function CaseStudyNav({ title }: { title?: string }) {
   const [sections, setSections] = useState<SectionEntry[]>([])
   const [active, setActive] = useState("")
+  const secret = useSecret()
   const bar = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
 
@@ -118,9 +122,11 @@ export function CaseStudyNav({ title }: { title?: string }) {
   const style = echo ? ({ "--wedge-color": echo } as CSSProperties) : undefined
   // The link renders at once; the section entries follow hydration. The bar keeps its height either way.
   return (
-    <nav ref={bar} aria-label="Case study sections" className={styles.bar} style={style}>
-      <div ref={track} className={styles.track}>
-        <Link href={title ? `/?project=${projectSlug({ title })}#projects` : "/#projects"} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />all projects</Link>
+    <nav ref={bar} aria-label="Case study sections" className={secret ? paged.bar : styles.bar} style={style}>
+      <div ref={track} className={secret ? paged.track : styles.track}>
+        {secret
+          ? <Link href={title ? `${SECRET}/${projectSlug({ title })}` : SECRET}><ArrowLeft size={16} aria-hidden="true" />back</Link>
+          : <Link href={title ? `/?project=${projectSlug({ title })}#projects` : "/#projects"} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />all projects</Link>}
         {sections.map((s) => (
           <a
             key={s.id}
@@ -135,10 +141,10 @@ export function CaseStudyNav({ title }: { title?: string }) {
               el.tabIndex = -1
               el.focus({ preventScroll: true })
             }}
-            className={styles.sectionLink}
+            className={secret ? undefined : styles.sectionLink}
             style={selectionStyle(s.label) as CSSProperties}
           >
-            <span className={landing.navLabel}>{s.label}<SelectionInk>{s.label}</SelectionInk></span>
+            {secret ? s.label : <span className={landing.navLabel}>{s.label}<SelectionInk>{s.label}</SelectionInk></span>}
           </a>
         ))}
       </div>
