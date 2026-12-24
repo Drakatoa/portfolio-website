@@ -1,3 +1,6 @@
+// Said first to anyone who came in through a star on the normal site.
+export const found = "hey, you found my other side. you can draw on this page, and the stickers come off."
+
 // What the text box says, in order, then back to the top. Same lines as lib/rajit-lines.ts, minus the Persona ones.
 export const lines: string[] = [
   "oh, hey. this is my notebook. draw on it if you want, and the stickers come off.",

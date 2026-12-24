@@ -5,7 +5,7 @@ import { Projects } from "@/components/projects"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ScrollCue } from "@/components/landing/scroll-cue"
-import { Sparkle } from "@/components/landing/sparkle"
+import { SecretStar } from "@/components/landing/secret-star"
 import { HeroMockFigure } from "@/components/landing/hero-mock-figure"
 import { Jost, Archivo } from "next/font/google"
 
@@ -54,7 +54,7 @@ export default function Home() {
               <p>on the game side: <a href="https://porukana.itch.io/sonarelive"><Image className={styles.bioLogo} src="/icons/sonare-mic.png" alt="" width={96} height={96} />a rhythm game you play with your hands</a>, <a href="https://github.com/Drakatoa/Project-Pawkour"><Image className={styles.bioLogo} src="/icons/pawkour-paw.png" alt="" width={96} height={96} />a cat that can wall-run</a>, and <a href="#experience"><Gamepad2 className={styles.bioSymbol} aria-hidden="true" />an rpg i can’t say much about yet</a>.</p>
               <p>otherwise: playing them, anime, <a href="#interests"><Disc3 className={styles.bioSymbol} aria-hidden="true" />music too loud</a>, and another creative tool i’ll definitely get around to learning!</p>
             </div>
-            <div className={styles.sparkleRule} aria-hidden="true"><span /><Sparkle /><span /></div>
+            <div className={styles.sparkleRule}><span /><SecretStar /><span /></div>
             <div className={styles.heroLinks}>
               <div className={styles.socials}>
                 <a href="https://github.com/Drakatoa"><Github size={20} aria-hidden="true" /><span>github</span></a>
@@ -71,7 +71,7 @@ export default function Home() {
         <Projects />
 
         <section id="about" className={styles.about} aria-labelledby="about-title">
-          <div className={styles.funHeading}><h2 id="about-title">a little more about me.</h2><Sparkle className={styles.sparkle} /></div>
+          <div className={styles.funHeading}><h2 id="about-title">a little more about me.</h2><SecretStar className={styles.sparkle} /></div>
           <div className={styles.aboutStory}>
             <p>hey, i’m rajit. i’m doing my mscs at <a href="https://www.gatech.edu/"><Image className={styles.bioLogo} src="/Georgia-Tech.png" alt="" width={19} height={19} />georgia tech</a>, and before that i studied cs and experience design at <a href="https://www.utdallas.edu/"><Image className={styles.bioLogo} src="/utdlogo.png" alt="" width={19} height={19} />ut dallas</a>.</p>
             <p>my favorite thing to build is something another person gets to use. at <a href="https://www.linkedin.com/company/abnormal-latte-studio-llc/"><Image className={styles.bioLogo} src="/icons/abnormal-latte.png" alt="" width={96} height={96} />abnormal latte</a> that’s the narrative systems and dialogue tools our writers use to make an unannounced action rpg, where i’m lead programmer. before that it was software at <a href="https://www.samsung.com/us/"><Image className={styles.bioWide} src="/icons/samsung-oval.svg" alt="" width={1000} height={332} />samsung</a>, <a href="https://www.cinemark.com/"><Image className={styles.bioLogo} src="/cinemarklogo.png" alt="" width={19} height={19} />cinemark</a>, and <a href="https://www.thomsonreuters.com/"><Image className={styles.bioLogo} src="/thomsonlogo.png" alt="" width={19} height={19} />thomson reuters</a>, which also paid the bills.</p>
@@ -100,7 +100,7 @@ export default function Home() {
         </section>
 
         <section id="interests" className={styles.funStuff} aria-labelledby="interests-title">
-          <div className={styles.funHeading}><h2 id="interests-title">fun stuff</h2><Sparkle className={styles.sparkle} /></div>
+          <div className={styles.funHeading}><h2 id="interests-title">fun stuff</h2><SecretStar className={styles.sparkle} /></div>
           <div className={styles.funColumns}>
             <div><h3>currently playing</h3>
               <div className={styles.gameShelf}>

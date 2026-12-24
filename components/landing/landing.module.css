@@ -252,6 +252,10 @@
 .wedgeFilter { position: relative; isolation: isolate; min-height: 44px; border: 0; }
 .wedgeFilter[aria-pressed="true"], .wedgeFilter:is(:hover,:focus-visible) { color: white; }
 .sparkle { width: 30px; height: 30px; color: white; flex-shrink: 0; }
+.secretStar { position: relative; display: inline-grid; flex-shrink: 0; color: white; }
+.secretStar::after { content: ""; position: absolute; inset: -11px; }
+.secretStar svg { transition: rotate .35s ease-out, scale .35s ease-out; }
+.secretStar:hover svg { rotate: 90deg; scale: 1.2; }
 .sparkleRule { display: flex; align-items: center; gap: 18px; max-width: 290px; margin-top: 25px; }
 .sparkleRule span { height: 1px; flex: 1; background: #55555d; }
 .sparkleRule svg { width: 22px; height: 22px; flex-shrink: 0; }

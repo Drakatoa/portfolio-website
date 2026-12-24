@@ -7,7 +7,7 @@ import { inCategory, type ProjectCategory } from "@/lib/landing-projects"
 import { galleryOrder } from "@/lib/trophies/slots"
 import { SelectionInk } from "@/components/landing/selection-ink"
 import { selectionStyle } from "@/lib/selection-geometry"
-import { Sparkle } from "./landing/sparkle"
+import { SecretStar } from "./landing/secret-star"
 import styles from "./landing/landing.module.css"
 
 const TrophyCollection = dynamic(() => import("./landing/trophy-collection").then((module) => module.TrophyCollection), {
@@ -42,7 +42,7 @@ export function Projects() {
             <div className={styles.galleryTitle}>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter">TROPHY GALLERY</h2>
             </div>
-            <Sparkle className={styles.sparkle} />
+            <SecretStar className={styles.sparkle} />
           </div>
           <div className="h-px w-full bg-white mb-6" />
           <div className={styles.projectFilters}>

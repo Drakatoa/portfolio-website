@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Eraser } from "lucide-react"
-import { lines as talk } from "./lines"
+import { SECRET } from "@/lib/secret"
+import { found, lines as talk } from "./lines"
 import { Sticker } from "./sticker"
 import { TextBox } from "./textbox"
 import styles from "./secret.module.css"
@@ -33,6 +34,12 @@ export function Notebook() {
   const [text, setText] = useState(talk[0])
   const [hop, setHop] = useState(0)
   const [marked, setMarked] = useState(false)
+
+  // Only the stars link here from the rest of the site.
+  useEffect(() => {
+    const from = document.referrer && new URL(document.referrer)
+    if (from && from.origin === location.origin && !from.pathname.startsWith(SECRET)) setText(found)
+  }, [])
 
   const paint = useCallback(() => {
     const canvas = paper.current
