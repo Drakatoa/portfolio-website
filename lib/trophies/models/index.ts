@@ -1,6 +1,7 @@
 // Trophy models by project ID, authored in tools/trophy-studio (see its README and
-// docs/asset-inventory.md for sources, licences and provenance). Logo trophies are
-// built in code; the two game meshes load as GLB from public/trophies/.
+// docs/asset-inventory.md for sources, licences and provenance). Everything is
+// built in code; the two game animals load as GLB from public/trophies/ (only the
+// animal is used from each file).
 import type * as THREE from "three"
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
 import { create as preface } from "./factories/preface.js"
@@ -15,7 +16,9 @@ import { create as delhi } from "./factories/delhi.js"
 import { create as zenz } from "./factories/zenz.js"
 import { create as arc } from "./factories/arc.js"
 import { create as csa } from "./factories/csa.js"
+import { create as eukarya } from "./factories/eukarya.js"
 import { create as catfish } from "./factories/catfish.js"
+import { create as pawkour } from "./factories/pawkour.js"
 import { create as appeara } from "./factories/appeara.js"
 
 export type TrophyModel = () => THREE.Object3D | Promise<THREE.Object3D>
@@ -27,11 +30,11 @@ export const trophyModels: Record<string, TrophyModel> = {
   "002": aegis,
   "012": sonare,
   "016": appeara,
-  "003": glb("003-project-pawkour.glb"),
+  "003": async () => pawkour(await glb("003-project-pawkour.glb")()),
   "004": auralis,
   "005": ideate,
   "013": arrestoriq,
-  "014": glb("014-eukarya.glb"),
+  "014": async () => eukarya(await glb("014-eukarya.glb")()),
   "006": inclusion,
   "007": hackmate,
   "015": catfish,

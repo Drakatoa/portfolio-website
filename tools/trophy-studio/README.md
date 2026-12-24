@@ -1,6 +1,6 @@
 # Trophy studio
 
-Authoring and review workspace for the 14 project trophies shown in the landing page's TROPHIES view. The site uses copies of these models in `lib/trophies/models/` (factories, `logo.js`, vectors) and `public/trophies/` (the two GLBs), with the **Soft** style's lighting. After changing a model here, copy it across again; see `docs/claude-handoffs/trophy-integration-notes.md`. The studio has its own `package.json`; the portfolio's root dependencies are untouched.
+Authoring and review workspace for the 14 project trophies shown in the landing page's TROPHIES view. The site uses copies of these models in `lib/trophies/models/` (factories, `logo.js`, vectors) and `public/trophies/` (the two GLBs), with the **Soft** style's lighting. The site's two game trophies are the exception: `pawkour.js` and `eukarya.js` in `lib/trophies/models/factories/` take only the animal from the baked GLB and build the rest around it. After changing a model here, copy it across again; see `docs/claude-handoffs/trophy-integration-notes.md`. The studio has its own `package.json`; the portfolio's root dependencies are untouched.
 
 ## Preview
 

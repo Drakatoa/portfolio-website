@@ -36,11 +36,11 @@ for (const [name, viewport, touch] of [["desktop", { width: 1280, height: 900 },
   for (const re of [/^ALL/, /^GAMES/, /^TOOLS/, /^DESIGN/]) { const b = page.getByRole("button", { name: re }).first(); await shoot(page, b, shots.filters, re.source) }
   // Every project page's actions.
   for (const slug of ["sonare-live", "project-pawkour", "auralis", "ideate-ai-whiteboard", "arrestoriq", "eukarya", "hackmate"]) {
-    await page.goto(`http://localhost:3000/projects/${slug}`, { waitUntil: "networkidle" })
+    await page.goto(`http://localhost:3000/?project=${slug}#projects`, { waitUntil: "networkidle" })
     for (const a of await page.locator("[class*='projectAction']").all()) if (await a.isVisible()) await shoot(page, a, shots.actions, `${slug}: ${await a.innerText()}`)
   }
   await page.goto("http://localhost:3000/", { waitUntil: "networkidle" })
-  for (const b of await page.locator("a[aria-label*=': case study'], a[aria-label*=': project']").all()) await shoot(page, b, shots.trophies, await b.getAttribute("aria-label"))
+  for (const b of await page.locator("[data-shelf] button").all()) await shoot(page, b, shots.trophies, await b.getAttribute("aria-label"))
   for (const [group, list] of Object.entries(shots)) if (list.length) sheet(list, `out/blades/${name}-${group}.png`, name === "phone" ? 2 : 3)
   console.log(name, Object.fromEntries(Object.entries(shots).map(([k, v]) => [k, v.length])), errors.length ? errors : "no errors")
   await page.close()
