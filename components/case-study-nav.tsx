@@ -4,7 +4,8 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { selectionStyle } from "@/lib/selection-geometry"
-import { getProjectWedgeColors } from "@/lib/project-colors"
+import { projectSlug } from "@/lib/project-pages"
+import { visibleProjectColor } from "@/lib/project-colors"
 import { SelectionInk } from "@/components/landing/selection-ink"
 import landing from "@/components/landing/landing.module.css"
 import styles from "./case-study.module.css"
@@ -12,13 +13,6 @@ import styles from "./case-study.module.css"
 // Smooth scrolling unless the reader asked for less motion.
 const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-
-// WCAG relative luminance of a #rrggbb colour.
-function luminance(hex: string): number {
-  const n = parseInt(hex.slice(1), 16)
-  const lin = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
-  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255)
-}
 
 interface SectionEntry {
   id: string
@@ -120,15 +114,13 @@ export function CaseStudyNav({ title }: { title?: string }) {
     }
   }, [active])
 
-  const colors = title ? getProjectWedgeColors(title) : undefined
-  // Dark project colours vanish on the dark bar: use the brightened variant (same hue) for them.
-  const echo = colors && (luminance(colors.color) < 0.08 ? colors.light : colors.color)
+  const echo = title ? visibleProjectColor(title) : undefined
   const style = echo ? ({ "--wedge-color": echo } as CSSProperties) : undefined
   // The link renders at once; the section entries follow hydration. The bar keeps its height either way.
   return (
     <nav ref={bar} aria-label="Case study sections" className={styles.bar} style={style}>
       <div ref={track} className={styles.track}>
-        <Link href="/#projects" className={styles.back}><ArrowLeft size={16} aria-hidden="true" />all projects</Link>
+        <Link href={title ? `/?project=${projectSlug({ title })}#projects` : "/#projects"} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />all projects</Link>
         {sections.map((s) => (
           <a
             key={s.id}

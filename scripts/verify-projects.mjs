@@ -1,11 +1,13 @@
-// Browser acceptance for the trophy grid + project pages. Needs `npx next dev -p 3000`.
+// Browser acceptance for the trophy stage. Needs `npx next dev -p 3000`.
 // Run: node scripts/verify-projects.mjs
 import { createRequire } from "node:module"
 import { readdirSync } from "node:fs"
 import { homedir } from "node:os"
 import { join } from "node:path"
 import { projects } from "../lib/projects.ts"
-import { projectHref, projectLinks, projectSlug } from "../lib/project-pages.ts"
+import { projectLinks, projectSlug } from "../lib/project-pages.ts"
+import { projectBlurbs } from "../lib/project-blurbs.ts"
+import { galleryOrder } from "../lib/trophies/slots.ts"
 import { projectGallery } from "../lib/project-gallery.ts"
 import { hackathonFor } from "../lib/hackathons.ts"
 
@@ -21,10 +23,16 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
   const page = await browser.newPage({ viewport })
   page.on("pageerror", (error) => failures.push(`${viewport.width}px page error: ${error.message}`))
   await page.goto(`${base}/#projects`, { waitUntil: "networkidle" })
-  for (const project of projects) {
-    const caption = page.locator(`a[aria-label^="${project.title}:"]`)
-    const href = await caption.getAttribute("href").catch(() => null)
-    if (href !== projectHref(project)) failures.push(`${viewport.width}px ${project.title}: caption href ${href}, expected ${projectHref(project)}`)
+  await page.waitForSelector("[data-trophy]")
+  for (const project of galleryOrder(projects)) {
+    const title = await page.locator("#projects h3").innerText()
+    if (title.toUpperCase() !== project.title.toUpperCase()) failures.push(`${viewport.width}px: ${title} on stage, expected ${project.title}`)
+    const hrefs = await page.locator("#projects h3 ~ div a").evaluateAll((links) => links.map((link) => link.getAttribute("href")))
+    for (const link of projectLinks(project)) if (link.kind !== "video" && !hrefs.includes(link.href)) failures.push(`${viewport.width}px ${project.title}: ${link.kind} ${link.href} missing`)
+    if (!(await page.locator("#projects").innerText()).includes(projectBlurbs[project.id].lead)) failures.push(`${viewport.width}px ${project.title}: write-up missing`)
+    const ids = await page.locator("[data-trophy]").evaluateAll((all) => all.map((element) => element.dataset.trophy))
+    if (new Set(ids).size !== projects.length || ids.length !== projects.length) failures.push(`${viewport.width}px ${project.title}: ${ids.length} trophies shown, expected ${projects.length}`)
+    await page.getByRole("button", { name: "Next trophy" }).click()
   }
   if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) failures.push(`${viewport.width}px: horizontal overflow on home`)
   await page.close()
@@ -32,52 +40,42 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
 
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
 for (const project of projects) {
-  const destination = projectHref(project)
-  const response = await page.goto(base + destination, { waitUntil: "networkidle" })
-  if (!response || response.status() !== 200) { failures.push(`${project.title}: ${destination} returned ${response?.status()}`); continue }
-  const html = await page.content()
-  for (const link of projectLinks(project)) {
-    if (link.kind === "case-study" || link.kind === "video") continue
-    if (!html.includes(link.href) && !html.includes(link.href.replaceAll("&", "&amp;"))) failures.push(`${project.title}: ${link.kind} ${link.href} not on ${destination}`)
+  const slug = projectSlug(project)
+  if (project.links.caseStudy) {
+    const response = await page.goto(base + project.links.caseStudy, { waitUntil: "domcontentloaded" })
+    if (response?.status() !== 200) failures.push(`${project.title}: case study returned ${response?.status()}`)
   }
+  // Old project page links must land on the same project in the gallery.
+  await page.goto(`${base}/projects/${slug}`, { waitUntil: "networkidle" })
+  await page.waitForSelector("[data-trophy]")
+  if (!page.url().endsWith(`/?project=${slug}#projects`)) failures.push(`${project.title}: /projects/${slug} went to ${page.url()}`)
+  if ((await page.locator("[data-trophy]").first().getAttribute("data-trophy")) !== project.id) failures.push(`${project.title}: ?project=${slug} did not put it on stage`)
   const video = projectLinks(project).find((link) => link.kind === "video")
-  if (video && !project.links.caseStudy) {
-    await page.getByRole("button", { name: new RegExp(video.label, "i") }).click()
-    if (!(await page.locator(`dialog[open] iframe[src="${video.href}"]`).count())) failures.push(`${project.title}: video dialog did not open`)
+  if (video) {
+    await page.locator("#projects").getByRole("button", { name: new RegExp(video.label, "i") }).click()
+    if (!(await page.locator(`dialog[open] :is(iframe, video)[src="${video.href}"]`).count())) failures.push(`${project.title}: video dialog did not open`)
     await page.keyboard.press("Escape")
   }
-  // Gallery: every thumbnail loads; the lightbox opens and steps (single-image galleries only open).
-  const slug = projectSlug(project)
-  if (destination.startsWith("/projects/")) {
-    const expected = projectGallery(project, slug).length
-    const imgs = page.locator('section[aria-label$=" gallery"] img')
-    const count = await imgs.count()
-    if (expected < 2) {
-      // A cover-only gallery repeats the hero poster, so the page hides it.
-      if (count) failures.push(`${project.title}: cover-only gallery should be hidden, found ${count} images`)
-    } else {
-    if (count !== expected) failures.push(`${project.title}: ${count} gallery images, expected ${expected}`)
-    for (let i = 0; i < count; i++) {
-      const img = imgs.nth(i)
-      await img.scrollIntoViewIfNeeded()
-      const ok = await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await img.elementHandle(), { timeout: 5000 }).then(() => true, () => false)
-      if (!ok) failures.push(`${project.title}: gallery image ${i + 1} did not load`)
-    }
-    if (count) {
-      await page.locator('section[aria-label$=" gallery"] button').first().click()
-      const opened = await page.waitForSelector("dialog[open]", { timeout: 3000 }).then(() => true, () => false)
-      const shown = page.locator("dialog[open] figure img")
-      if (!opened || !(await shown.count())) failures.push(`${project.title}: lightbox did not open`)
-      else if (count > 1) {
-        const before = await shown.getAttribute("src")
-        await page.keyboard.press("ArrowRight")
-        await page.waitForFunction((src) => document.querySelector("dialog[open] figure img")?.getAttribute("src") !== src, before, { timeout: 3000 }).catch(() => {})
-        if ((await page.locator("dialog[open] figure img").getAttribute("src")) === before) failures.push(`${project.title}: ArrowRight did not change the lightbox image`)
-      }
-      await page.keyboard.press("Escape")
-      if (await page.locator("dialog[open]").count()) failures.push(`${project.title}: lightbox did not close on Escape`)
-    }
-    }
+  // A lone cover repeats the poster, so the strip hides it.
+  const expected = projectGallery(project, slug).length
+  const imgs = page.locator('section[aria-label$=" gallery"] ul img')
+  const count = await imgs.count()
+  if (count !== (expected > 1 ? expected : 0)) failures.push(`${project.title}: ${count} screenshots, expected ${expected}`)
+  for (let i = 0; i < count; i++) {
+    const ok = await imgs.nth(i).scrollIntoViewIfNeeded().then(async () => page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await imgs.nth(i).elementHandle(), { timeout: 5000 })).then(() => true, () => false)
+    if (!ok) failures.push(`${project.title}: screenshot ${i + 1} did not load`)
+  }
+  if (count) {
+    await page.locator('section[aria-label$=" gallery"] ul button').first().click()
+    const shown = page.locator("dialog[open] figure img")
+    const before = await shown.getAttribute("src", { timeout: 3000 }).catch(() => null)
+    if (!before) failures.push(`${project.title}: lightbox did not open`)
+    await page.keyboard.press("ArrowRight")
+    await page.waitForTimeout(100)
+    if ((await shown.getAttribute("src")) === before) failures.push(`${project.title}: ArrowRight did not change the lightbox image`)
+    if ((await page.locator("[data-trophy]").first().getAttribute("data-trophy")) !== project.id) failures.push(`${project.title}: a lightbox arrow key also switched trophies`)
+    await page.keyboard.press("Escape")
+    if (await page.locator("dialog[open]").count()) failures.push(`${project.title}: lightbox did not close on Escape`)
   }
   const hackathon = hackathonFor(project)
   if (hackathon) {
@@ -89,4 +87,4 @@ for (const project of projects) {
 await browser.close()
 
 if (failures.length) { console.error(failures.join("\n")); process.exit(1) }
-console.log(`ok: ${projects.length} trophies, each destination 200, every link present, video dialogs open, galleries load and step, hackathon blocks shown`)
+console.log(`ok: ${projects.length} trophies with full write-ups and links, old project links redirect, videos, screenshots and hackathons shown`)

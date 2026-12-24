@@ -5,6 +5,8 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Projects used to have their own pages. The images under /projects/<slug>/ are not affected.
+  redirects: async () => [{ source: "/projects/:slug", destination: "/?project=:slug#projects", permanent: false }],
   images: {
     unoptimized: true,
     qualities: [75, 100],

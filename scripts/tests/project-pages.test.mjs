@@ -2,7 +2,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { projects } from "../../lib/projects.ts"
-import { projectSlug, projectHref, projectDestinationLabel, projectLinks, caseStudyDir, projectHook } from "../../lib/project-pages.ts"
+import { projectSlug, projectLinks, caseStudyDir } from "../../lib/project-pages.ts"
 
 test("slugs are unique and URL-safe", () => {
   const slugs = projects.map(projectSlug)
@@ -12,16 +12,8 @@ test("slugs are unique and URL-safe", () => {
   assert.equal(projectSlug(projects.find((p) => p.id === "012")), "sonare-live")
 })
 
-test("case studies are one click away; everything else gets /projects/<slug>", () => {
-  for (const project of projects) {
-    if (project.links.caseStudy) {
-      assert.equal(projectHref(project), project.links.caseStudy)
-      assert.equal(projectDestinationLabel(project), "case study")
-    } else {
-      assert.equal(projectHref(project), `/projects/${projectSlug(project)}`)
-      assert.equal(projectDestinationLabel(project), "project")
-    }
-  }
+test("case-study projects lead with the case study", () => {
+  for (const project of projects) if (project.links.caseStudy) assert.equal(projectLinks(project)[0].href, project.links.caseStudy)
 })
 
 test("projectLinks lists every link a project defines, nothing invented", () => {
@@ -35,13 +27,6 @@ test("projectLinks lists every link a project defines, nothing invented", () => 
   assert.deepEqual(sonare.map((l) => [l.kind, l.label]), [["project", "PLAY GAME"], ["code", "CODE"]])
   const pawkour = projectLinks(projects.find((p) => p.id === "003"))
   assert.deepEqual(pawkour.find((l) => l.kind === "video"), { kind: "video", href: projects.find((p) => p.id === "003").links.videoUrl, label: "WATCH SPEEDRUN", external: false })
-})
-
-test("projectHook is the first sentence of the project's own description", () => {
-  const byId = (id) => projects.find((p) => p.id === id)
-  assert.equal(projectHook(byId("012")), "What if your webcam was a rhythm game controller?")
-  assert.equal(projectHook(byId("013")), "10,000+ flame arrestor configurations, one validated platform.")
-  for (const project of projects) assert.ok(project.description.startsWith(projectHook(project)), project.title)
 })
 
 test("caseStudyDir maps /case-studies/<dir> to the page folder", () => {

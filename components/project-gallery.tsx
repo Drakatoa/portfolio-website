@@ -6,8 +6,8 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import type { GalleryImage } from "@/lib/project-gallery"
 import styles from "./project-gallery.module.css"
 
-// Tile grid plus a native <dialog> lightbox. The dialog handles Escape; we return focus to the tile.
-export function ProjectGallery({ images, title }: { images: GalleryImage[]; title: string }) {
+// Tile grid (or one row of small tiles with `strip`) plus a native <dialog> lightbox. The dialog handles Escape; we return focus to the tile.
+export function ProjectGallery({ images, title, strip }: { images: GalleryImage[]; title: string; strip?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const tiles = useRef<(HTMLButtonElement | null)[]>([])
   const [index, setIndex] = useState(0)
@@ -40,7 +40,7 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
 
   return (
     <section className={styles.gallery} aria-label={`${title} gallery`}>
-      <ul className={styles.grid}>
+      <ul className={strip ? styles.strip : styles.grid}>
         {images.map((image, i) => (
           <li key={image.src}>
             <button

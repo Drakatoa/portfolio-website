@@ -1,4 +1,4 @@
-// Gallery images for the /projects/<slug> pages: the project's cover, then the curated manifest.
+// Screenshots shown under a trophy: the project's cover, then the curated manifest.
 // Browser-safe: no fs or sharp here; scripts/tests/project-gallery.test.mjs checks the files on disk.
 import type { Project } from "./projects"
 import manifest from "./project-gallery.data.json" with { type: "json" }
@@ -29,7 +29,7 @@ const COVER_CREDITS: Record<string, string> = {
   appeara: "Appeara team (Hack the North 2026)",
 }
 
-// `slug` comes from projectSlug in ./project-pages, which the page already has.
+// `slug` comes from projectSlug in ./project-pages.
 export function projectGallery(project: Project, slug: string): GalleryImage[] {
   const cover: GalleryImage = { src: project.image, alt: `${project.title} cover`, credit: COVER_CREDITS[slug] ?? "Rajit Goel", source: COVER_CREDITS[slug] ? (project.links.devpost ?? "portfolio") : "portfolio" }
   const seen = new Set<string>()

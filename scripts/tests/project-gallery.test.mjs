@@ -8,9 +8,9 @@ import { projectSlug } from "../../lib/project-pages.ts"
 import { projectGallery, galleryManifest, PENDING, MIN_EXCEPTIONS } from "../../lib/project-gallery.ts"
 
 const publicPath = (src) => new URL(`../../public${src}`, import.meta.url)
-const galleryProjects = projects.filter((p) => !p.links.caseStudy)
+const galleryProjects = projects
 
-test("every non-case-study project has 3-8 gallery images, unless pending or a documented exception", () => {
+test("every project has 3-8 gallery images, unless pending or a documented exception", () => {
   for (const project of galleryProjects) {
     const slug = projectSlug(project)
     const count = (galleryManifest[slug] ?? []).length

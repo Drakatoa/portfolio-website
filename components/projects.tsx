@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react"
 import dynamic from "next/dynamic"
 import { projects } from "@/lib/projects"
 import { inCategory, type ProjectCategory } from "@/lib/landing-projects"
-import { Info } from "lucide-react"
+import { galleryOrder } from "@/lib/trophies/slots"
 import { SelectionInk } from "@/components/landing/selection-ink"
 import { selectionStyle } from "@/lib/selection-geometry"
 import { Sparkle } from "./landing/sparkle"
@@ -21,7 +21,9 @@ const FILTERS: { value: Filter; label: string }[] = [
 ]
 const isFilter = (value: unknown): value is Filter => FILTERS.some((filter) => filter.value === value)
 
-// The trophy grid is the projects section: every trophy opens its case study or project page.
+const gallery = galleryOrder(projects)
+
+// The projects section: one trophy on stage, the rest on the shelf under it.
 export function Projects() {
   const [filter, setFilter] = useState<Filter>("all")
   // ?filter= deep links; the old "case-studies" / "code" values simply fall back to ALL.
@@ -29,7 +31,7 @@ export function Projects() {
     const value = new URLSearchParams(window.location.search).get("filter")
     if (isFilter(value)) setFilter(value)
   }, [])
-  const shown = useMemo(() => (filter === "all" ? projects : projects.filter((project) => inCategory(project.id, filter))), [filter])
+  const shown = useMemo(() => (filter === "all" ? gallery : gallery.filter((project) => inCategory(project.id, filter))), [filter])
   const count = (value: Filter) => (value === "all" ? projects.length : projects.filter((project) => inCategory(project.id, value)).length)
 
   return (
@@ -39,9 +41,6 @@ export function Projects() {
           <div className="flex items-center justify-between mb-6">
             <div className={styles.galleryTitle}>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter">TROPHY GALLERY</h2>
-              {/* The one place the interaction is explained: shown on hover or keyboard focus. */}
-              <button type="button" className={styles.galleryHint} aria-describedby="gallery-hint"><Info aria-hidden="true" /><span className="sr-only">How the gallery works</span></button>
-              <span id="gallery-hint" role="tooltip" className={styles.galleryHintText}>Drag a trophy to turn it. Click a project name to open it.</span>
             </div>
             <Sparkle className={styles.sparkle} />
           </div>

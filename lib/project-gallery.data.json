@@ -484,5 +484,334 @@
       "source": "public/arrestoriqposter.pdf",
       "origin": "public/arrestoriqposter.pdf#page=1"
     }
+  ],
+  "aegis": [
+    {
+      "src": "/projects/aegis/01.webp",
+      "width": 520,
+      "height": 530,
+      "alt": "Trust score screen with a donut chart and reviews",
+      "credit": "Aegis team",
+      "source": "case study",
+      "origin": "public/aegis-final-trust-score.png"
+    },
+    {
+      "src": "/projects/aegis/02.webp",
+      "width": 529,
+      "height": 565,
+      "alt": "Colour-coded log of what a site asked for",
+      "credit": "Aegis team",
+      "source": "case study",
+      "origin": "public/aegis-final-data-log.png"
+    },
+    {
+      "src": "/projects/aegis/03.webp",
+      "width": 525,
+      "height": 556,
+      "alt": "Form for reporting a suspicious site",
+      "credit": "Aegis team",
+      "source": "case study",
+      "origin": "public/aegis-final-report-flow.png"
+    },
+    {
+      "src": "/projects/aegis/04.webp",
+      "width": 517,
+      "height": 507,
+      "alt": "Smart autofill in progress",
+      "credit": "Aegis team",
+      "source": "case study",
+      "origin": "public/aegis-final-autofill-part1.png"
+    },
+    {
+      "src": "/projects/aegis/05.webp",
+      "width": 626,
+      "height": 375,
+      "alt": "Early dashboard sketch",
+      "credit": "Aegis team",
+      "source": "case study",
+      "origin": "public/aegis-sketch-dashboard.png"
+    }
+  ],
+  "preface": [
+    {
+      "src": "/projects/preface/01.webp",
+      "width": 1311,
+      "height": 709,
+      "alt": "High-fidelity designs laid out together",
+      "credit": "Preface team",
+      "source": "case study",
+      "origin": "public/HiFiDigitalDesigns.png"
+    },
+    {
+      "src": "/projects/preface/02.webp",
+      "width": 1600,
+      "height": 769,
+      "alt": "A company's course page",
+      "credit": "Preface team",
+      "source": "case study",
+      "origin": "public/FinalScreen2.png"
+    },
+    {
+      "src": "/projects/preface/03.webp",
+      "width": 1600,
+      "height": 770,
+      "alt": "Course module with a sample exercise",
+      "credit": "Preface team",
+      "source": "case study",
+      "origin": "public/FinalScreen3.png"
+    },
+    {
+      "src": "/projects/preface/04.webp",
+      "width": 1600,
+      "height": 773,
+      "alt": "Candidate profile with earned certificates",
+      "credit": "Preface team",
+      "source": "case study",
+      "origin": "public/FinalScreen6.png"
+    },
+    {
+      "src": "/projects/preface/05.webp",
+      "width": 560,
+      "height": 634,
+      "alt": "Paper wireframes",
+      "credit": "Preface team",
+      "source": "case study",
+      "origin": "public/paper-wireframes-part1.png"
+    }
+  ],
+  "design-for-inclusion": [
+    {
+      "src": "/projects/design-for-inclusion/01.webp",
+      "width": 1150,
+      "height": 717,
+      "alt": "DEI pages removed from university websites",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/dei-pages-stripped.png"
+    },
+    {
+      "src": "/projects/design-for-inclusion/02.webp",
+      "width": 1600,
+      "height": 1022,
+      "alt": "Persona of a nonbinary student",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/persona-inclusion.png"
+    },
+    {
+      "src": "/projects/design-for-inclusion/03.webp",
+      "width": 1600,
+      "height": 1009,
+      "alt": "Journey map",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/journey-map-inclusion-1.png"
+    },
+    {
+      "src": "/projects/design-for-inclusion/04.webp",
+      "width": 1317,
+      "height": 740,
+      "alt": "Proposed resource hub and campus map",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/recommendation-resource-hub.png"
+    },
+    {
+      "src": "/projects/design-for-inclusion/05.webp",
+      "width": 1313,
+      "height": 738,
+      "alt": "Proposed event feed",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/recommendation-event-feed.png"
+    }
+  ],
+  "hometown-olympics-new-delhi": [
+    {
+      "src": "/projects/hometown-olympics-new-delhi/01.webp",
+      "width": 1078,
+      "height": 606,
+      "alt": "The lotus and torch logo with its inspirations",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/delhi-logo-with-symbolism.png"
+    },
+    {
+      "src": "/projects/hometown-olympics-new-delhi/02.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Silver, gold and bronze medals",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/delhi-medals-deliverable.png"
+    },
+    {
+      "src": "/projects/hometown-olympics-new-delhi/03.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Event tickets and banners",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/delhi-tickets-banner-deliverable.png"
+    },
+    {
+      "src": "/projects/hometown-olympics-new-delhi/04.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Textile pattern border",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/delhi-motifs-final.png"
+    },
+    {
+      "src": "/projects/hometown-olympics-new-delhi/05.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Early logo sketches",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/delhi-sketch-part1.png"
+    }
+  ],
+  "zenz": [
+    {
+      "src": "/projects/zenz/01.webp",
+      "width": 1336,
+      "height": 754,
+      "alt": "Logo and typefaces",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/zenz-brand-identity-logo-typography.png"
+    },
+    {
+      "src": "/projects/zenz/02.webp",
+      "width": 446,
+      "height": 889,
+      "alt": "Home screen",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/zenz-final-6.png"
+    },
+    {
+      "src": "/projects/zenz/03.webp",
+      "width": 446,
+      "height": 889,
+      "alt": "Breathing meditation",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/zenz-final-10.png"
+    },
+    {
+      "src": "/projects/zenz/04.webp",
+      "width": 446,
+      "height": 889,
+      "alt": "Journal and mood tracker",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/zenz-final-8.png"
+    },
+    {
+      "src": "/projects/zenz/05.webp",
+      "width": 1339,
+      "height": 684,
+      "alt": "Wireframes of the user flow",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/zenz-wireframe-sketches.png"
+    }
+  ],
+  "arc": [
+    {
+      "src": "/projects/arc/01.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Branding and type choices",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/arc-brand-identity.png"
+    },
+    {
+      "src": "/projects/arc/02.webp",
+      "width": 735,
+      "height": 1536,
+      "alt": "Home screen",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/arc-screen-home.png"
+    },
+    {
+      "src": "/projects/arc/03.webp",
+      "width": 735,
+      "height": 1536,
+      "alt": "Progress dashboard",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/arc-screen-progress-dashboard.png"
+    },
+    {
+      "src": "/projects/arc/04.webp",
+      "width": 735,
+      "height": 1536,
+      "alt": "Training partners and challenges",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/arc-screen-social.png"
+    },
+    {
+      "src": "/projects/arc/05.webp",
+      "width": 1600,
+      "height": 842,
+      "alt": "Paper and low-fidelity wireframes",
+      "credit": "Rajit Goel",
+      "source": "case study",
+      "origin": "public/arc-wireframes.png"
+    }
+  ],
+  "utd-csa-shirt-design": [
+    {
+      "src": "/projects/utd-csa-shirt-design/01.webp",
+      "width": 1600,
+      "height": 1555,
+      "alt": "Wang the tiger riding the rocket",
+      "credit": "Chloe Tee",
+      "source": "case study",
+      "origin": "public/csa-chloe-final-sketch.png"
+    },
+    {
+      "src": "/projects/utd-csa-shirt-design/02.webp",
+      "width": 1557,
+      "height": 1600,
+      "alt": "P.F. Wang's emblem art",
+      "credit": "Liz Michel",
+      "source": "case study",
+      "origin": "public/csa-front-emblem-liz-art.png"
+    },
+    {
+      "src": "/projects/utd-csa-shirt-design/03.webp",
+      "width": 1397,
+      "height": 1600,
+      "alt": "Final back designs in three colours",
+      "credit": "Rajit Goel, Chloe Tee & Liz Michel",
+      "source": "case study",
+      "origin": "public/csa-final-back-designs.png"
+    },
+    {
+      "src": "/projects/utd-csa-shirt-design/04.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Final front emblem",
+      "credit": "Rajit Goel, Chloe Tee & Liz Michel",
+      "source": "case study",
+      "origin": "public/csa-final-front-designs.png"
+    },
+    {
+      "src": "/projects/utd-csa-shirt-design/05.webp",
+      "width": 1600,
+      "height": 842,
+      "alt": "First layout ideas",
+      "credit": "Rajit Goel, Chloe Tee & Liz Michel",
+      "source": "case study",
+      "origin": "public/csa-initial-designs.png"
+    }
   ]
 }

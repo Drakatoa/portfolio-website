@@ -1,5 +1,5 @@
-// Where each project lives and which links it has. Pure functions over lib/projects.ts data,
-// shared by the trophy grid, the /projects/[slug] page and the coverage tests.
+// Project slugs and links. Pure functions over lib/projects.ts data, shared by the trophy
+// gallery, the case studies and the coverage tests.
 import type { Project } from "./projects"
 
 export type ProjectLink = {
@@ -12,22 +12,9 @@ export type ProjectLink = {
 
 const usable = (href?: string): href is string => !!href && href !== "#"
 
-export function projectSlug(project: Project) {
+// Used in ?project=<slug> links and for gallery image folders.
+export function projectSlug(project: Pick<Project, "title">) {
   return project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-}
-
-// One click from a trophy: the case study when there is one, otherwise the project's own page.
-export function projectHref(project: Project) {
-  return project.links.caseStudy || `/projects/${projectSlug(project)}`
-}
-
-export function projectDestinationLabel(project: Project): "case study" | "project" {
-  return project.links.caseStudy ? "case study" : "project"
-}
-
-// The trophy caption's hook: the first sentence of Rajit's own description.
-export function projectHook(project: Project) {
-  return project.description.match(/^.+?[.?!](?=\s|$)/)?.[0] ?? project.description
 }
 
 export function caseStudyDir(project: Project) {
@@ -38,7 +25,7 @@ export function caseStudyDir(project: Project) {
 export function projectLinks(project: Project): ProjectLink[] {
   const { caseStudy, project: live, projectLabel, code, videoUrl, videoLabel, devpost } = project.links
   const links: ProjectLink[] = []
-  if (usable(caseStudy)) links.push({ kind: "case-study", href: caseStudy, label: "VIEW CASE STUDY", external: false })
+  if (usable(caseStudy)) links.push({ kind: "case-study", href: caseStudy, label: "FULL CASE STUDY", external: false })
   if (usable(live)) links.push({ kind: "project", href: live, label: projectLabel ?? "VIEW PROJECT", external: true })
   if (usable(code)) links.push({ kind: "code", href: code, label: "CODE", external: true })
   if (usable(videoUrl)) links.push({ kind: "video", href: videoUrl, label: videoLabel ?? "WATCH VIDEO", external: false })
